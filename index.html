@@ -1,0 +1,658 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sagor | Birthday Surprise</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap');
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+html{scroll-behavior:smooth}
+
+body{
+ background:#080808;
+ color:white;
+ font-family:'Poppins',sans-serif;
+ overflow-x:hidden;
+}
+
+:root{
+ --gold:#d6ad55;
+ --light:#ffe5a0;
+ --dark:#090909;
+}
+
+#loader{
+ position:fixed;
+ inset:0;
+ background:#080808;
+ z-index:999;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ flex-direction:column;
+ transition:1s;
+}
+
+.loader-text{
+ font-family:Cinzel;
+ color:var(--gold);
+ letter-spacing:5px;
+ animation:pulse 1s infinite alternate;
+}
+
+@keyframes pulse{
+ from{opacity:.3}
+ to{opacity:1}
+}
+
+nav{
+ position:fixed;
+ top:0;
+ width:100%;
+ padding:17px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ background:#080808dd;
+ backdrop-filter:blur(12px);
+ z-index:100;
+ border-bottom:1px solid #d6ad5533;
+}
+
+.logo{
+ color:var(--gold);
+ font-family:Cinzel;
+ letter-spacing:3px;
+ font-weight:bold;
+}
+
+.music-btn{
+ background:transparent;
+ color:var(--gold);
+ border:1px solid var(--gold);
+ padding:8px 14px;
+ border-radius:30px;
+}
+
+section{
+ min-height:100vh;
+ padding:110px 20px 65px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ flex-direction:column;
+ text-align:center;
+ position:relative;
+}
+
+.hero{
+ background:
+ radial-gradient(ellipse at center,#30230e 0%,#100d08 45%,#080808 80%);
+}
+
+.tag{
+ color:var(--gold);
+ letter-spacing:5px;
+ font-size:11px;
+ text-transform:uppercase;
+}
+
+h1{
+ font-family:Cinzel,serif;
+ color:var(--light);
+ font-size:clamp(42px,12vw,85px);
+ margin:20px 0;
+ text-shadow:0 0 35px #d6ad5580;
+}
+
+h2{
+ font-family:Cinzel;
+ color:var(--gold);
+ margin-bottom:20px;
+}
+
+p{
+ color:#c5c0b5;
+ font-size:14px;
+ line-height:2;
+ max-width:520px;
+}
+
+.btn{
+ padding:14px 28px;
+ border:none;
+ border-radius:40px;
+ background:linear-gradient(120deg,#fff0b7,#c39335,#f9d77c);
+ color:#171008;
+ font-weight:600;
+ margin-top:25px;
+ cursor:pointer;
+ transition:.3s;
+}
+
+.btn:active{transform:scale(.94)}
+
+.glow{
+ width:150px;
+ height:1px;
+ background:var(--gold);
+ margin:25px auto;
+ box-shadow:0 0 20px var(--gold);
+}
+
+.card{
+ background:linear-gradient(145deg,#19150e,#0c0b09);
+ border:1px solid #a780394d;
+ border-radius:20px;
+ padding:30px 22px;
+ width:100%;
+ max-width:470px;
+ box-shadow:0 0 35px #d6ad5510;
+}
+
+.big-icon{
+ font-size:75px;
+ margin-bottom:20px;
+}
+
+.hidden{display:none!important}
+
+.gallery{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+ width:100%;
+ max-width:500px;
+ margin-top:30px;
+}
+
+.gallery img{
+ width:100%;
+ height:210px;
+ object-fit:cover;
+ border-radius:12px;
+ border:1px solid #c59a47;
+ transition:.4s;
+ cursor:pointer;
+}
+
+.gallery img:active{transform:scale(.96)}
+
+#lightbox{
+ position:fixed;
+ inset:0;
+ background:#000f;
+ z-index:500;
+ display:none;
+ align-items:center;
+ justify-content:center;
+ padding:20px;
+}
+
+#lightbox img{
+ max-width:100%;
+ max-height:85vh;
+ border:2px solid var(--gold);
+ border-radius:12px;
+}
+
+.gift-box{
+ font-size:100px;
+ cursor:pointer;
+ filter:drop-shadow(0 0 25px #d6ad55);
+ animation:bounce 1.5s infinite;
+}
+
+@keyframes bounce{
+ 0%,100%{transform:translateY(0)}
+ 50%{transform:translateY(-15px)}
+}
+
+.letter{
+ text-align:left;
+}
+
+.letter p{margin:15px 0}
+
+.quote{
+ font-family:Cinzel;
+ font-size:22px;
+ color:var(--light);
+ line-height:1.8;
+}
+
+.quiz-option{
+ width:100%;
+ padding:13px;
+ margin:7px 0;
+ background:#201a10;
+ border:1px solid #8c6b30;
+ border-radius:10px;
+ color:white;
+ cursor:pointer;
+}
+
+#answer{
+ color:var(--gold);
+ margin-top:15px;
+}
+
+footer{
+ padding:35px 15px;
+ text-align:center;
+ border-top:1px solid #d6ad5533;
+ color:var(--gold);
+ font-size:12px;
+ letter-spacing:2px;
+}
+
+#confetti{
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ z-index:200;
+}
+
+@media(max-width:400px){
+ .gallery img{height:160px}
+}
+</style>
+</head>
+
+<body>
+
+<div id="loader">
+ <div class="loader-text">A GIFT FOR SAGOR</div>
+ <p style="margin-top:15px">Preparing something special...</p>
+</div>
+
+<canvas id="confetti"></canvas>
+
+<nav>
+ <div class="logo">SAGOR.</div>
+ <button class="music-btn" onclick="toggleMusic()" id="musicBtn">
+ ♫ MUSIC OFF
+ </button>
+</nav>
+
+<audio id="music" loop>
+ <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- HOME -->
+
+<section class="hero">
+
+ <div class="tag">A SPECIAL GIFT FOR YOU</div>
+
+ <h1>SAGOR</h1>
+
+ <div class="glow"></div>
+
+ <p>
+ Some people enter our lives as friends
+ and become family forever.
+ </p>
+
+ <h2 style="margin-top:30px">
+ HAPPY BELATED BIRTHDAY 👑
+ </h2>
+
+ <p>23 Years • Countless Memories • One Brotherhood</p>
+
+ <button class="btn" onclick="go('welcome')">
+ OPEN YOUR SURPRISE 🎁
+ </button>
+
+ <div style="position:absolute;bottom:25px;color:#b18a45">
+ SCROLL TO EXPLORE ↓
+ </div>
+
+</section>
+
+<!-- WELCOME -->
+
+<section id="welcome">
+
+ <div class="card">
+
+  <div class="big-icon">🎂</div>
+
+  <div class="tag">BETTER LATE THAN NEVER</div>
+
+  <h1 style="font-size:42px">23 YEARS</h1>
+
+  <h2>Happy Birthday Brother!</h2>
+
+  <p>
+  I know the wish is a little late,
+  but the respect and friendship
+  will never be late.
+
+  <br><br>
+
+  Sorry for the late wish, Sagor!
+  You deserve all the happiness in this world.
+  </p>
+
+  <button class="btn" onclick="go('letter')">
+  READ MY LETTER 💌
+  </button>
+
+ </div>
+
+</section>
+
+<!-- LETTER -->
+
+<section id="letter">
+
+ <div class="tag">A MESSAGE FROM THE HEART</div>
+
+ <h1 style="font-size:43px">BROTHERHOOD</h1>
+
+ <div class="card letter">
+
+  <h2>Dear Sagor ❤️</h2>
+
+  <p>
+  Not every brother comes from the same family.
+  Some brothers are found through friendship.
+  And you are one of those people.
+  </p>
+
+  <p>
+  Life is full of different journeys,
+  different challenges and different memories.
+  I hope you achieve everything you dream of.
+  </p>
+
+  <p>
+  May your upcoming days be filled with
+  happiness, success, peace and unforgettable
+  moments.
+  </p>
+
+  <p>
+  Never change your good heart.
+  Keep smiling and keep moving forward.
+  </p>
+
+  <div class="glow"></div>
+
+  <h2 style="text-align:center">
+  BROTHERS BY HEART ❤️
+  </h2>
+
+  <p style="text-align:center">
+  NOT BY BLOOD, BUT BY BOND.
+  </p>
+
+  <button class="btn" onclick="go('memories')">
+  OUR MEMORIES 📸
+  </button>
+
+ </div>
+
+</section>
+
+<!-- MEMORIES -->
+
+<section id="memories">
+
+ <div class="tag">MOMENTS THAT MATTER</div>
+
+ <h1 style="font-size:43px">MEMORIES</h1>
+
+ <p>
+ Every picture has a story.
+ Every moment becomes a memory.
+ </p>
+
+ <div class="gallery">
+
+  <img src="photo1.jpg" onclick="openPhoto(this.src)">
+
+  <img src="photo2.jpg" onclick="openPhoto(this.src)">
+
+  <img src="photo3.jpg" onclick="openPhoto(this.src)">
+
+  <img src="photo4.jpg" onclick="openPhoto(this.src)">
+
+ </div>
+
+ <button class="btn" onclick="go('quiz')">
+ LET'S PLAY A GAME 🎮
+ </button>
+
+</section>
+
+<!-- PHOTO VIEWER -->
+
+<div id="lightbox" onclick="closePhoto()">
+ <img id="bigPhoto" src="">
+</div>
+
+<!-- QUIZ -->
+
+<section id="quiz">
+
+ <div class="tag">A LITTLE FUN</div>
+
+ <h1 style="font-size:42px">BRO QUIZ</h1>
+
+ <div class="card">
+
+  <h2>What makes a real brother?</h2>
+
+  <button class="quiz-option" onclick="check('A')">
+ A. Being there in difficult times
+  </button>
+
+  <button class="quiz-option" onclick="check('B')">
+ B. Sharing only good times
+  </button>
+
+  <button class="quiz-option" onclick="check('C')">
+ C. Just taking selfies
+  </button>
+
+  <div id="answer"></div>
+
+ </div>
+
+ <button class="btn" onclick="go('gift')">
+ NEXT SURPRISE 🎁
+ </button>
+
+</section>
+
+<!-- GIFT -->
+
+<section id="gift">
+
+ <div class="tag">YOUR LAST SURPRISE</div>
+
+ <h1 style="font-size:43px">OPEN IT!</h1>
+
+ <div class="gift-box" onclick="revealGift()">
+ 🎁
+ </div>
+
+ <p style="margin-top:25px">
+ Tap the gift box to reveal your surprise.
+ </p>
+
+ <div id="secret" class="card hidden" style="margin-top:35px">
+
+  <div class="big-icon">👑</div>
+
+  <h2>ONE MESSAGE FOR YOU</h2>
+
+  <p>
+  Brother, life may take us to different places,
+  but good memories will always remain special.
+
+  <br><br>
+
+  Stay happy. Stay blessed.
+  Keep achieving great things.
+
+  <br><br>
+
+  And remember...
+
+  </p>
+
+  <div class="glow"></div>
+
+  <div class="quote">
+  YOU ARE NOT JUST A FRIEND.
+  YOU ARE FAMILY.
+  </div>
+
+  <h2 style="margin-top:25px">
+  HAPPY BELATED BIRTHDAY SAGOR ❤️
+  </h2>
+
+ </div>
+
+</section>
+
+<footer>
+ MADE WITH ❤️
+
+ <br><br>
+
+ FOR SAGOR
+
+ <br><br>
+
+ BROTHERS BY HEART • NOT BY BLOOD
+</footer>
+
+<script>
+
+window.addEventListener('load',()=>{
+ setTimeout(()=>{
+  document.getElementById('loader').style.opacity='0';
+  setTimeout(()=>{
+   document.getElementById('loader').style.display='none';
+  },1000);
+ },1000);
+});
+
+function go(id){
+ document.getElementById(id).scrollIntoView({
+  behavior:'smooth'
+ });
+}
+
+let playing=false;
+
+function toggleMusic(){
+ let music=document.getElementById('music');
+ let btn=document.getElementById('musicBtn');
+
+ if(!playing){
+  music.play().then(()=>{
+   playing=true;
+   btn.innerHTML='♫ MUSIC ON';
+  }).catch(()=>{
+   alert('Please add music.mp3 to your website folder.');
+  });
+ }else{
+  music.pause();
+  playing=false;
+  btn.innerHTML='♫ MUSIC OFF';
+ }
+}
+
+function openPhoto(src){
+ document.getElementById('bigPhoto').src=src;
+ document.getElementById('lightbox').style.display='flex';
+}
+
+function closePhoto(){
+ document.getElementById('lightbox').style.display='none';
+}
+
+function check(answer){
+ let result=document.getElementById('answer');
+
+ if(answer==='A'){
+  result.innerHTML='❤️ CORRECT! A real brother always stands beside you.';
+  fireworks();
+ }else{
+  result.innerHTML='😂 Try again! Think about true brotherhood.';
+ }
+}
+
+function revealGift(){
+ document.getElementById('secret').classList.remove('hidden');
+ fireworks();
+}
+
+function fireworks(){
+
+ let canvas=document.getElementById('confetti');
+ let ctx=canvas.getContext('2d');
+
+ canvas.width=innerWidth;
+ canvas.height=innerHeight;
+
+ let particles=[];
+
+ for(let i=0;i<160;i++){
+  particles.push({
+   x:Math.random()*canvas.width,
+   y:-Math.random()*canvas.height,
+   size:Math.random()*5+2,
+   speed:Math.random()*4+2,
+   drift:Math.random()*2-1
+  });
+ }
+
+ let frame=0;
+
+ function animate(){
+
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+
+  particles.forEach(p=>{
+   ctx.fillStyle=['#d6ad55','#ffe5a0','#ffffff'][Math.floor(Math.random()*3)];
+
+   ctx.fillRect(p.x,p.y,p.size,p.size);
+
+   p.y+=p.speed;
+   p.x+=p.drift;
+  });
+
+  frame++;
+
+  if(frame<180){
+   requestAnimationFrame(animate);
+  }else{
+   ctx.clearRect(0,0,canvas.width,canvas.height);
+  }
+
+ }
+
+ animate();
+}
+
+window.addEventListener('resize',()=>{
+ let c=document.getElementById('confetti');
+ c.width=innerWidth;
+ c.height=innerHeight;
+});
+
+</script>
+
+</body>
+</html>
